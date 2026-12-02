@@ -17,6 +17,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 import { useEffect } from "react";
+import { absoluteSiteUrl, canonicalSiteUrl } from "@/lib/siteConfig";
 
 export interface MetaTagsProps {
   title: string;
@@ -57,6 +58,10 @@ const MetaTags = ({
   schema,
 }: MetaTagsProps) => {
   useEffect(() => {
+    const canonicalUrl = canonical ? canonicalSiteUrl(canonical) : undefined;
+    const absoluteOgImage = absoluteSiteUrl(ogImage);
+    const absoluteTwitterImage = absoluteSiteUrl(twitterImage);
+
     // ── Title ──────────────────────────────────────────────
     document.title = title;
 
@@ -112,21 +117,21 @@ const MetaTags = ({
     setMeta('meta[name="robots"]', noIndex ? robots : `${robots}, max-snippet:-1, max-image-preview:large, max-video-preview:-1`);
 
     // ── Canonical ──────────────────────────────────────────
-    if (canonical) setLink("canonical", canonical);
+    if (canonicalUrl) setLink("canonical", canonicalUrl);
 
     // ── Open Graph ─────────────────────────────────────────
     setMeta('meta[property="og:title"]', ogTitle);
     setMeta('meta[property="og:description"]', ogDescription);
     setMeta('meta[property="og:type"]', ogType);
-    setMeta('meta[property="og:image"]', ogImage);
+    setMeta('meta[property="og:image"]', absoluteOgImage);
     setMeta('meta[property="og:site_name"]', BRAND_NAME);
-    if (canonical) setMeta('meta[property="og:url"]', canonical);
+    if (canonicalUrl) setMeta('meta[property="og:url"]', canonicalUrl);
 
     // ── Twitter Card ───────────────────────────────────────
     setMeta('meta[name="twitter:card"]', twitterCard);
     setMeta('meta[name="twitter:title"]', twitterTitle);
     setMeta('meta[name="twitter:description"]', twitterDescription);
-    setMeta('meta[name="twitter:image"]', twitterImage);
+    setMeta('meta[name="twitter:image"]', absoluteTwitterImage);
     if (TWITTER_HANDLE) {
       setMeta('meta[name="twitter:site"]', TWITTER_HANDLE);
     }

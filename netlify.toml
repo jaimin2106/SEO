@@ -8,9 +8,24 @@
   NODE_VERSION = "22"
 
 [[redirects]]
+  from = "https://seo-hub-jaimin.netlify.app/*"
+  to = "https://seohubanalyzer.tech/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[context.production.environment]
+  VITE_APP_URL = "https://seohubanalyzer.tech"
 
 [[headers]]
   for = "/admin/*"

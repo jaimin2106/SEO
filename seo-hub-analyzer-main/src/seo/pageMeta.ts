@@ -1,7 +1,7 @@
 /**
  * src/seo/pageMeta.ts
  * ─────────────────────────────────────────────────────────────
- * Centralized page-level meta config for all seohubanalyzer.com pages.
+ * Centralized page-level meta config for all seohubanalyzer.tech pages.
  * Each entry maps to one <MetaTags /> invocation.
  *
  * Title:        max 60 chars

@@ -7,8 +7,14 @@ import {
   softwareApplicationSchema,
   websiteSchema,
 } from "@/seo/schemas";
+import { canonicalSiteUrl, SITE_URL } from "@/lib/siteConfig";
 
 describe("homepage SEO metadata", () => {
+  it("keeps canonical URLs on the configured site origin", () => {
+    expect(canonicalSiteUrl("https://old.example/blog/article?ref=legacy"))
+      .toBe(`${SITE_URL}/blog/article?ref=legacy`);
+  });
+
   it("renders a single canonical metadata set and valid JSON-LD", () => {
     const meta = PAGE_META.home;
     render(
@@ -35,6 +41,8 @@ describe("homepage SEO metadata", () => {
     expect(canonicalTags).toHaveLength(1);
     expect(new URL(canonicalTags[0].getAttribute("href")!).origin)
       .toBe(window.location.origin);
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute("content"))
+      .toBe(canonicalTags[0].getAttribute("href"));
 
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content"))
       .toBe(meta.ogTitle);
@@ -42,6 +50,12 @@ describe("homepage SEO metadata", () => {
       .toBe(meta.ogDescription);
     expect(document.querySelector('meta[name="twitter:card"]')?.getAttribute("content"))
       .toBe("summary_large_image");
+    const ogImageUrl = document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content;
+    const twitterImageUrl = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]')?.content;
+    expect(ogImageUrl).toBeTruthy();
+    expect(twitterImageUrl).toBeTruthy();
+    if (ogImageUrl) expect(new URL(ogImageUrl).origin).toBe(window.location.origin);
+    if (twitterImageUrl) expect(new URL(twitterImageUrl).origin).toBe(window.location.origin);
 
     const jsonLdScripts = document.querySelectorAll('script[type="application/ld+json"]');
     expect(jsonLdScripts).toHaveLength(3);

@@ -18,6 +18,8 @@ import {
   STATIC_ROUTES,
 } from "./sitemap-data.mjs";
 
+const PRODUCTION_SITE_URL = "https://seohubanalyzer.tech";
+
 function buildUrlEntry(baseUrl, { path, changefreq, priority, lastmod }) {
   const today = new Date().toISOString().split("T")[0];
   return `  <url>
@@ -34,7 +36,7 @@ export const handler = async (event) => {
   // to move to a custom domain without code changes.
   const isProductionContext = !process.env.CONTEXT || process.env.CONTEXT === "production";
   const deployUrl = isProductionContext
-    ? process.env.VITE_APP_URL || process.env.URL
+    ? process.env.VITE_APP_URL || PRODUCTION_SITE_URL
     : process.env.DEPLOY_PRIME_URL || process.env.URL;
   const baseUrl = (deployUrl || "").replace(/\/$/, "");
 

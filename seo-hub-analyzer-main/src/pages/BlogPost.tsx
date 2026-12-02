@@ -24,7 +24,7 @@ import {
 } from "@/components/blog/BlogRenderer";
 import MetaTags from "@/seo/MetaTags";
 import { buildArticleSchema } from "@/seo/schemas";
-import { siteUrl } from "@/lib/siteConfig";
+import { canonicalSiteUrl, siteUrl } from "@/lib/siteConfig";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -525,9 +525,9 @@ const BlogPost = () => {
     post.excerpt ||
     "Read this article on SEO Hub Analyzer.";
 
-  const canonicalUrl =
-    seo?.canonical_url ||
-    siteUrl(`/blog/${post.slug}`);
+  const canonicalUrl = canonicalSiteUrl(
+    seo?.canonical_url || siteUrl(`/blog/${post.slug}`),
+  );
 
   const ogImage =
     seo?.og_image ||

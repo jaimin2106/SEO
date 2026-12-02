@@ -104,7 +104,7 @@ Authorization: Bearer YOUR_API_KEY`,
     "ux": 77
   },
   "issues_count": 12,
-  "report_url": "https://seohubanalyzer.com/report?id=scan_01JGH3X2P7",
+  "report_url": "https://seohubanalyzer.tech/report?id=scan_01JGH3X2P7",
   "completed_at": "2025-01-15T10:23:19Z"
 }`,
   },

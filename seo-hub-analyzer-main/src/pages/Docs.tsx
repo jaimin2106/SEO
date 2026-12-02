@@ -118,7 +118,7 @@ export default function Docs() {
             <h3 className="font-serif font-medium text-[22px] text-[#141413] mb-3">Quick start</h3>
             <ol className="space-y-3 mb-8">
               {[
-                "Navigate to seohubanalyzer.com",
+                "Navigate to seohubanalyzer.tech",
                 "Paste a domain (e.g. yoursite.com) into the URL analyzer",
                 "Click \"Run scan\" — no login required",
                 "Review your Intelligence Report",

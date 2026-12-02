@@ -1,7 +1,7 @@
 /**
  * src/seo/schemas.ts
  * ─────────────────────────────────────────────────────────────
- * All JSON-LD schema objects for seohubanalyzer.com
+ * All JSON-LD schema objects for seohubanalyzer.tech
  * Import the ones you need and pass them to <MetaTags schema={…} />
  * ─────────────────────────────────────────────────────────────
  */
